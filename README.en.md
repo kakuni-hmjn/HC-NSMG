@@ -6,9 +6,9 @@
 
 HC-NSMG is an initiative led by HC to develop a vendor-agnostic, open-source network and server management platform for home labs, education, businesses and infrastructure operators.
 
-> **Status: 0.1.0-dev — experimental Self-Hosted foundation (December 20, 2026).** Early source code is available under AGPL-3.0-only. Not a production-ready release.
+> **Status: 0.1.0-dev — experimental Self-Hosted foundation (December 20, 2026).** Early source code is available under AGPL-3.0-only. **Regular service startup and Docker hosting are disabled. No operational release is available.**
 
-## Two deployment models
+## Two planned deployment models (not yet offered)
 
 | | Self-Hosted | HC Cloud |
 |---|---|---|
@@ -20,31 +20,11 @@ HC-NSMG is an initiative led by HC to develop a vendor-agnostic, open-source net
 
 Both models are intended to share a common core. Self-hosted operation should not require an HC account. HC Cloud should eliminate the need for a dedicated management server, although a compatible local connector may be needed for private devices.
 
-## Try the experimental foundation
+## Development only
 
-Requires Python 3.12 (standard library only) or Docker Compose.
+Regular startup is blocked; Docker is limited to automated tests. Operational installation instructions will be provided only after release approval. Developers may consult [Contributing](docs/en/contributing.md) for a strictly local, temporary UI preview. Persistent storage and outbound device probes are disabled in the preview.
 
-```sh
-git clone https://github.com/kakuni-hmjn/HC-NSMG.git
-cd HC-NSMG
-cp .env.example .env
-# Set a unique password of at least 24 characters in .env.
-# Generate one with: python -c "import secrets; print(secrets.token_urlsafe(32))"
-# Optional: set NSMG_ALLOWED_CIDRS to your explicitly authorized networks.
-docker compose up -d --build
-```
-
-Open http://127.0.0.1:8080 and sign in as `admin` using your configured password. Remote operators should use an SSH tunnel or a properly secured TLS reverse proxy. Do not expose this development server directly to the internet.
-
-Without Docker:
-
-```sh
-export NSMG_ADMIN_PASSWORD="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
-printf '%s\n' "$NSMG_ADMIN_PASSWORD"
-python -m nsmg.server
-```
-
-Implemented: authenticated Japanese-language web UI and JSON API, persistent SQLite inventory, on-demand single-port TCP reachability checks for registered IP addresses within explicitly configured CIDRs (disabled by default), activity history, and a minimal read-only driver contract. TCP reachability is not full device health. No vendor-specific drivers, network scans or cloud service yet.
+Foundation code (development/testing only): authenticated Japanese-language web UI and JSON API, persistent SQLite inventory, TCP reachability driver (all probes disabled in the preview), activity history, and a minimal read-only driver contract. TCP reachability is not full device health. No vendor-specific drivers, network scans or cloud service yet.
 
 Run tests: `python -m unittest discover -s tests -v`.
 
@@ -75,4 +55,4 @@ Japanese is the primary project language. English documentation is maintained fo
 
 Architecture feedback and compatibility discussions are welcome through GitHub Issues. The project source is licensed under [GNU AGPL-3.0-only](LICENSE). Contribution governance is evolving. No stable release is currently available.
 
-HC Cloud pricing, release dates and verified device compatibility remain undecided.
+HC Cloud pricing, release dates and verified device compatibility remain undecided. Operational startup remains locked until an explicitly approved release. This does not restrict third-party modification under AGPL.

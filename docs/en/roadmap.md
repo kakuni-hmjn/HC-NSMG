@@ -13,4 +13,7 @@ Phase 1 foundation is in progress; no stable release dates are promised.
 - [ ] Phase 4: versioned driver SDK, plugin ecosystem, compatibility matrix and community contributions.
 - [ ] Phase 5: optional AI-assisted diagnosis and human-approved automation.
 
+- [x] Pre-release operational lock: normal startup blocked, test-only Docker, local temporary preview only.
+- [ ] Release authorization and completion of device, recovery and security validation before unlocking.
+
 Release gates: documented installation, reproducible tests, explicit supported-device matrix, security review and recovery validation. Cloud pricing and release dates are undecided.

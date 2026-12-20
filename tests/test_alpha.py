@@ -3,6 +3,9 @@ import base64
 import http.client
 import json
 import socket
+import os
+import subprocess
+import sys
 import tempfile
 import threading
 import unittest
@@ -11,7 +14,7 @@ from http.server import ThreadingHTTPServer
 from unittest.mock import patch
 
 from nsmg.core import Inventory, Scope, TcpDriver, ValidationError, validate_device
-from nsmg.server import make_handler
+from nsmg.server import main, make_handler
 
 
 class CoreTests(unittest.TestCase):
@@ -137,6 +140,7 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("機器台帳".encode("utf-8"), body)
         self.assertIn(b'lang="ja"', body)
+        self.assertIn("開発専用プレビュー".encode("utf-8"), body)
         self.assertIn(b'value="switch"', body)
         self.assertEqual(headers["X-Frame-Options"], "DENY")
         self.assertEqual(headers["Cache-Control"], "no-store")
@@ -163,6 +167,43 @@ class HttpTests(unittest.TestCase):
 
     def test_health(self):
         self.assertEqual(json.loads(self.request("GET", "/api/v1/health")[2])["edition"], "self-hosted")
+
+
+class StartupGateTests(unittest.TestCase):
+    def test_default_startup_is_blocked(self):
+        with tempfile.TemporaryDirectory() as d:
+            env = os.environ.copy()
+            env["NSMG_DB_PATH"] = str(Path(d) / "should-not-exist.sqlite3")
+            result = subprocess.run([sys.executable, "-m", "nsmg.server"], env=env,
+                                    capture_output=True, text=True, timeout=5)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Normal service startup is disabled", result.stderr)
+            self.assertFalse(Path(env["NSMG_DB_PATH"]).exists())
+
+    def test_production_configuration_rejected(self):
+        for config in ({"NSMG_BIND":"0.0.0.0"}, {"NSMG_ALLOWED_CIDRS":"127.0.0.1/32"},
+                       {"NSMG_DB_PATH":"/tmp/production.sqlite3"}, {"NSMG_ADMIN_PASSWORD":"ignored"}):
+            with self.subTest(config=config), patch.dict(os.environ, config, clear=True):
+                with patch("nsmg.server.ThreadingHTTPServer") as listener:
+                    with self.assertRaises(SystemExit) as exc:
+                        main(["--dev-preview"])
+                    self.assertEqual(exc.exception.code, 2)
+                    listener.assert_not_called()
+
+    def test_preview_is_temporary_and_scopeless(self):
+        with patch.dict(os.environ, {"NSMG_PORT":"0"}, clear=True):
+            with patch("nsmg.server.ThreadingHTTPServer") as listener, patch("nsmg.server.make_handler") as handler:
+                fake = listener.return_value.__enter__.return_value
+                fake.server_port = 12345
+                with patch("builtins.print"):
+                    main(["--dev-preview"])
+                self.assertEqual(listener.call_args.args[0], ("127.0.0.1",0))
+                inv, driver, password = handler.call_args.args
+                self.assertFalse(Path(inv.path).exists())
+                self.assertFalse(driver.scope.allows("127.0.0.1"))
+                self.assertFalse(driver.scope.allows("192.0.2.1"))
+                self.assertGreaterEqual(len(password), 24)
+                fake.serve_forever.assert_called_once()
 
 
 if __name__ == "__main__":

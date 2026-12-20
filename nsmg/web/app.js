@@ -35,7 +35,6 @@ async function refresh() {
     cell(r,d.name); cell(r,d.address); cell(r,(kindLabels[d.kind]||d.kind)+" / "+(d.vendor||"—"));
     cell(r,(statusLabels[d.status]||d.status)+(d.latency_ms===null?"":" · "+d.latency_ms+" ms"),d.status);
     cell(r,d.checked_at||"—"); const actions=r.insertCell();
-    if (d.port!==null) action(actions,"疎通確認 :"+d.port,async()=>{await api("devices/"+d.id+"/probe","POST"); await refresh(); notice("疎通確認が完了しました。");});
     action(actions,"削除",async()=>{if(!confirm(d.name+" を機器台帳から削除しますか？"))return;await api("devices/"+d.id,"DELETE");await refresh();notice("機器を削除しました。");});
   }
   $("events").replaceChildren();

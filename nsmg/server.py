@@ -1,9 +1,12 @@
 # SPDX-License-Identifier: AGPL-3.0-only
+import argparse
 import base64
 import hmac
 import json
 import os
 import re
+import secrets
+import tempfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -117,15 +120,33 @@ def make_handler(inventory, driver, password):
     return Handler
 
 
-def main():
-    password = os.environ.get("NSMG_ADMIN_PASSWORD", "")
-    scope = Scope(os.environ.get("NSMG_ALLOWED_CIDRS", ""))
-    db_path = Path(os.environ.get("NSMG_DB_PATH", "data/nsmg.sqlite3"))
-    db_path.parent.mkdir(parents=True, exist_ok=True)
-    handler = make_handler(Inventory(db_path), TcpDriver(scope), password)
-    with ThreadingHTTPServer((os.environ.get("NSMG_BIND", "127.0.0.1"), int(os.environ.get("NSMG_PORT", "8080"))), handler) as server:
-        print("NSMG development server running", flush=True)
-        server.serve_forever()
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="HC-NSMG development preview only")
+    parser.add_argument("--dev-preview", action="store_true", help="Run a local, temporary UI preview")
+    args = parser.parse_args(argv)
+    if not args.dev_preview:
+        parser.error("NSMG is under development. Normal service startup is disabled.")
+    if os.environ.get("NSMG_BIND", "127.0.0.1") != "127.0.0.1":
+        parser.error("Development preview only binds to 127.0.0.1.")
+    for name in ("NSMG_ALLOWED_CIDRS", "NSMG_DB_PATH", "NSMG_ADMIN_PASSWORD"):
+        if os.environ.get(name):
+            parser.error(name + " is disabled in development preview.")
+    try:
+        port = int(os.environ.get("NSMG_PORT", "8080"))
+        if not 0 <= port <= 65535:
+            raise ValueError()
+    except ValueError:
+        parser.error("Invalid NSMG_PORT.")
+    # Never use an operator's persistent database or authorized device scope.
+    # Scope() denies every outbound TCP probe, including localhost.
+    password = secrets.token_urlsafe(32)
+    with tempfile.TemporaryDirectory(prefix="nsmg-dev-") as directory:
+        handler = make_handler(Inventory(Path(directory) / "preview.sqlite3"), TcpDriver(Scope()), password)
+        with ThreadingHTTPServer(("127.0.0.1", port), handler) as server:
+            print("DEVELOPMENT PREVIEW — NOT FOR OPERATION", flush=True)
+            print(f"URL: http://127.0.0.1:{server.server_port}", flush=True)
+            print("Temporary admin password: " + password, flush=True)
+            server.serve_forever()
 
 
 if __name__ == "__main__":

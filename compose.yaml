@@ -1,18 +1,14 @@
+# Development tests only. No service port, persistent volume or production profile.
 services:
-  nsmg:
+  test:
+    profiles: ["development"]
     build: .
-    ports:
-      - "127.0.0.1:8080:8080"
-    environment:
-      NSMG_ADMIN_PASSWORD: "${NSMG_ADMIN_PASSWORD:?Set NSMG_ADMIN_PASSWORD in .env}"
-      NSMG_ALLOWED_CIDRS: "${NSMG_ALLOWED_CIDRS:-}"
-    volumes:
-      - nsmg-data:/data
+    network_mode: none
     read_only: true
+    tmpfs:
+      - /tmp
     security_opt:
       - no-new-privileges:true
     cap_drop:
       - ALL
-    restart: unless-stopped
-volumes:
-  nsmg-data:
+    restart: "no"
