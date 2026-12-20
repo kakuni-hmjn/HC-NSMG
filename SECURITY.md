@@ -1,12 +1,22 @@
-# Security
+# セキュリティ方針
 
-There is no supported production release yet. The experimental foundation uses single-admin HTTP Basic authentication with an operator-supplied password. The default bind/published port is loopback; use a secured tunnel or TLS reverse proxy for remote access. Do not expose it directly to the internet. TCP probes are disabled until an explicit CIDR scope is configured; only registered literal addresses and a selected port are probed. Mutation endpoints require a custom header and do not enable CORS. This is not a security audit. Multi-user RBAC, HTTPS termination, rate limiting, and cloud tenancy controls are not implemented. The following are longer-term requirements, not verified guarantees.
+[English](docs/en/security.md)
 
-- Explicitly authorized discovery and least-privilege device credentials.
-- Encrypted authenticated connector transport; no requirement to expose private management interfaces publicly.
-- Tenant isolation, role-based access and credential rotation.
-- Read-only defaults; approval, diff, audit and verification for configuration changes.
-- Signed updates, restricted plugins, backup and recovery testing.
-- Redaction of secrets from logs and exported diagnostics.
+## 現在の制約
 
-For sensitive security reports, do not post exploit details or secrets in public issues. A dedicated private reporting channel will be established before software releases. Until then, use a public issue only to request a private contact without disclosing sensitive details.
+本番運用をサポートする安定版は存在しません。実験的な基盤は、運用者が設定したパスワードによる単一管理者のHTTP Basic認証を採用しています。初期状態ではループバックにバインドまたはポート公開します。遠隔アクセスには保護されたトンネルやTLSリバースプロキシを利用してください。直接インターネットに公開しないでください。
+
+TCP疎通確認はCIDRの明示的な許可がない限り無効で、登録済みのIPアドレスと指定ポートだけを確認します。変更系APIでは専用ヘッダーを要求し、CORSは許可していません。これはセキュリティ監査済みを意味しません。複数ユーザーのRBAC、HTTPS終端、レート制限、クラウドのテナント分離は未実装です。
+
+## 今後の要件（未検証）
+
+- 明示的に許可された検出と最小権限の機器認証
+- 暗号化・認証済みConnector通信と管理インターフェースの非公開化
+- テナント分離、ロールベースのアクセス制御、認証情報のローテーション
+- 読み取り専用を既定とし、設定変更の承認、差分、監査、事後確認
+- 署名付き更新、Pluginの権限制限、バックアップ・復旧試験
+- ログやエクスポート診断情報からの機密情報の除去
+
+## 脆弱性報告
+
+公開Issueに機密情報や悪用手順を投稿しないでください。正式なソフトウェアリリース前に非公開報告窓口を設ける予定です。それまでは機密情報を含めず、非公開の連絡先について問い合わせる用途に限り公開Issueを使用してください。

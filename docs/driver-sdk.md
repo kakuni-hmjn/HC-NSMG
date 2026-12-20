@@ -1,3 +1,9 @@
-# Driver SDK proposal
+# Driver SDK構想
 
-Drivers should expose device identification, capabilities, inventory, telemetry, configuration retrieval, change planning, execution and verification through versioned contracts. Write operations are optional and disabled by default. Driver tests should use sanitized fixtures and authorized lab devices. Plugin permissions, packaging, signing and SDK licensing remain open design decisions.
+[English](en/driver-sdk.md)
+
+Driverは機器の識別、対応能力、インベントリ、テレメトリー、設定取得、変更計画、実行、確認をバージョン管理された共通契約で提供することを目指します。
+
+書き込み操作は任意機能とし、初期状態では無効にします。テストでは秘匿情報を除いたフィクスチャと許可された実験機器を使用します。Pluginの権限、パッケージ形式、署名、SDKの個別ライセンスは検討中です。
+
+現在実装済みなのは読み取り専用Driverの最小契約とTCP疎通確認です。

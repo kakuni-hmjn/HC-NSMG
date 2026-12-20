@@ -1,7 +1,11 @@
-# Contributing
+# 開発への参加
 
-HC-NSMG is in the experimental foundation stage. Feedback on architecture, deployment, driver interfaces, security and device compatibility is welcome through GitHub Issues.
+[English](docs/en/contributing.md)
 
-Please distinguish observed behavior from proposed features. Include vendor, model, firmware version, protocol and sanitized reproduction details for compatibility reports. Never submit credentials, private addresses, customer data or proprietary firmware.
+HC-NSMGは実験的な基礎開発段階です。アーキテクチャ、導入方法、Driverインターフェース、セキュリティ、機器の互換性に関する意見をGitHub Issuesで歓迎します。
 
-Source is licensed under AGPL-3.0-only. Run `python -m unittest discover -s tests -v` before proposing changes. Discuss significant interface changes in an issue first; contribution governance and review policies are still evolving.
+プロジェクトの主言語は日本語です。Issues・Pull Requestsは日本語を基本とし、英語での参加も歓迎します。APIのフィールド名、識別子、コード上の命名は英語を基本とし、互換性を保ちます。
+
+検証済みの挙動と提案事項を区別してください。互換性の報告にはメーカー、機種、ファームウェア、プロトコル、秘匿情報を除いた再現手順を添えてください。認証情報、内部アドレス、顧客情報、非公開ファームウェアを投稿しないでください。
+
+ライセンスはAGPL-3.0-onlyです。変更提案前に `python -m unittest discover -s tests -v` を実行してください。大規模なインターフェース変更は事前にIssueで議論してください。ガバナンス・レビュー方針は整備中です。

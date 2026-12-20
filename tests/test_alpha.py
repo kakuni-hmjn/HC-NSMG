@@ -135,7 +135,9 @@ class HttpTests(unittest.TestCase):
     def test_ui_security_headers(self):
         status, headers, body = self.request("GET", "/")
         self.assertEqual(status, 200)
-        self.assertIn(b"Device inventory", body)
+        self.assertIn("機器台帳".encode("utf-8"), body)
+        self.assertIn(b'lang="ja"', body)
+        self.assertIn(b'value="switch"', body)
         self.assertEqual(headers["X-Frame-Options"], "DENY")
         self.assertEqual(headers["Cache-Control"], "no-store")
         self.assertEqual(self.request("GET", "/app.js")[0], 200)

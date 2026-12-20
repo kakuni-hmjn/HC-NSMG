@@ -1,11 +1,13 @@
-# Candidate device support
+# 対応候補機器・システム
 
-All entries below are targets for evaluation, not verified compatibility claims.
+[English](en/device-support.md)
 
-| Category | Candidate vendors or platforms |
+以下は対応予定・評価候補であり、動作確認済みではありません。
+
+| カテゴリ | メーカー・プラットフォーム |
 |---|---|
-| Switching and routing | Arista EOS, Allied Telesis, NEC IX, Cisco, Juniper, VyOS, MikroTik |
-| Wireless and security | Aruba, Arista APs, OpenWrt, Fortinet, Palo Alto, Ubiquiti, OPNsense, pfSense |
-| Servers and virtualization | HPE iLO, Dell iDRAC, Supermicro, Proxmox VE, Linux, Windows, Docker |
+| スイッチ・ルーター | Arista EOS、Allied Telesis、NEC IX、Cisco、Juniper、VyOS、MikroTik |
+| 無線LAN・セキュリティ | Aruba、Arista AP、OpenWrt、Fortinet、Palo Alto、Ubiquiti、OPNsense、pfSense |
+| サーバー・仮想化 | HPE iLO、Dell iDRAC、Supermicro、Proxmox VE、Linux、Windows、Docker |
 
-Each future compatibility entry should specify model, firmware, driver version, transport, read/write capabilities, rollback support and test evidence. Generic protocol support does not imply complete vendor compatibility.
+各互換性情報には将来、機種名、ファームウェア、Driverバージョン、通信方式、読み書き可否、ロールバック可否、検証証跡を記録します。汎用プロトコルに対応することは、そのメーカーの全機種・全機能への対応を意味しません。

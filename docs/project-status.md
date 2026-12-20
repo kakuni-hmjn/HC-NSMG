@@ -1,11 +1,13 @@
-# HC-NSMG — Project status
+# HC-NSMG 開発状況
 
-2026-12-20 — 0.1.0-dev, experimental self-hosted foundation
+[English](en/project-status.md)
 
-Confirmed: vendor-neutral network and server management; AGPL-3.0-only; independent self-hosted deployment and future HC Cloud.
+2026年12月21日 — 0.1.0-dev / 実験的Self-Hosted基盤
 
-Implemented: Python standard-library HTTP API, single-admin authentication, static responsive UI, SQLite inventory, scoped manual TCP probe, recent activity history, Docker deployment configuration, minimal read-only driver contract and local automated tests.
+**確定方針**：メーカー非依存のネットワーク・サーバー統合管理、AGPL-3.0-only、自前ホストと将来のHC Cloud、主言語は日本語。
 
-Validation: 19 local Python tests passed, covering persistence, input validation, scope rejection, local TCP connection, authentication and API behavior. JavaScript syntax check passed. Docker build, graphical browser validation and real network-device compatibility are not yet verified.
+**実装済み**：Python標準ライブラリによるHTTP API、単一管理者認証、日本語のレスポンシブWebUI、SQLite機器台帳、許可範囲内の手動TCP疎通確認、操作履歴、Docker構成、読み取り専用Driver契約、自動テスト。
 
-Not implemented: discovery scans, SSH/SNMP/API drivers, ongoing scheduled monitoring, device configuration, cloud connector, multi-user or tenant management, HC Cloud. No user adoption or production readiness is claimed.
+**検証状況**：日本語化後の再検証で19件のローカルPythonテストとJavaScript構文確認に成功。Dockerビルド、ブラウザでの表示確認、実ネットワーク機器との互換性は未確認です。
+
+**未実装**：自動検出スキャン、SSH/SNMP/API Driver、定期監視、機器設定、クラウドConnector、複数ユーザー・テナント管理、HC Cloud。利用実績や本番運用可能性は保証していません。
