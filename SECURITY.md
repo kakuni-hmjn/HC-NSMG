@@ -1,6 +1,6 @@
 # Security
 
-There is no supported software release yet. This document describes proposed requirements, not verified guarantees.
+There is no supported production release yet. The experimental foundation uses single-admin HTTP Basic authentication with an operator-supplied password. The default bind/published port is loopback; use a secured tunnel or TLS reverse proxy for remote access. Do not expose it directly to the internet. TCP probes are disabled until an explicit CIDR scope is configured; only registered literal addresses and a selected port are probed. Mutation endpoints require a custom header and do not enable CORS. This is not a security audit. Multi-user RBAC, HTTPS termination, rate limiting, and cloud tenancy controls are not implemented. The following are longer-term requirements, not verified guarantees.
 
 - Explicitly authorized discovery and least-privilege device credentials.
 - Encrypted authenticated connector transport; no requirement to expose private management interfaces publicly.

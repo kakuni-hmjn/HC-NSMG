@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NSMG | Infrastructure</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><aside><strong class="brand">NSMG<span> / HC</span></strong><nav><a href="#inventory">Inventory</a><a href="#register">Register device</a><a href="#audit">Activity</a></nav><small>Self-hosted · 0.1.0-dev</small></aside><main>
+<header><div><p class="eyebrow">Infrastructure management</p><h1>Device inventory</h1></div><button id="refresh" type="button">Refresh</button></header>
+<section class="metrics"><article><small>Registered</small><strong id="total">—</strong></article><article><small>TCP reachable</small><strong id="reachable">—</strong></article><article><small>TCP unreachable</small><strong id="unreachable">—</strong></article><article><small>Not checked</small><strong id="unknown">—</strong></article></section>
+<p id="notice" role="status" aria-live="polite"></p>
+<section class="panel" id="inventory"><h2>Devices</h2><p>On-demand TCP reachability only. Results are not full device health indicators.</p><div class="table-scroll"><table><thead><tr><th>Name</th><th>IP address</th><th>Type / vendor</th><th>TCP status</th><th>Last checked</th><th>Actions</th></tr></thead><tbody id="devices"></tbody></table></div></section>
+<section class="panel" id="register"><h2>Register device</h2><form id="device-form"><label>Name<input name="name" maxlength="100" required></label><label>IP address<input name="address" required placeholder="IPv4 or IPv6"></label><label>Type<select name="kind"><option>switch</option><option>router</option><option>firewall</option><option>ap</option><option>server</option><option>hypervisor</option><option>other</option></select></label><label>Vendor<input name="vendor" maxlength="80"></label><label>TCP monitoring port (optional)<input type="number" name="port" min="1" max="65535"></label><button type="submit" class="primary">Register</button></form></section>
+<section class="panel" id="audit"><h2>Recent activity</h2><ul id="events"></ul></section>
+<footer><a href="https://github.com/kakuni-hmjn/HC-NSMG">Source code · AGPL-3.0</a></footer>
+</main></body></html>

@@ -1,7 +1,11 @@
 # HC-NSMG — Project status
 
-2026-12-20 — Pre-Alpha / Planning and Design
+2026-12-20 — 0.1.0-dev, experimental self-hosted foundation
 
-HC-NSMG aims to provide vendor-neutral network and server management through a self-hosted deployment and an HC-operated cloud service. Open-source development is planned; licensing remains undecided.
+Confirmed: vendor-neutral network and server management; AGPL-3.0-only; independent self-hosted deployment and future HC Cloud.
 
-This repository currently documents the project direction. No executable release, verified device compatibility, or cloud service availability is claimed. Implementation details, pricing and release dates remain undecided.
+Implemented: Python standard-library HTTP API, single-admin authentication, static responsive UI, SQLite inventory, scoped manual TCP probe, recent activity history, Docker deployment configuration, minimal read-only driver contract and local automated tests.
+
+Validation: 19 local Python tests passed, covering persistence, input validation, scope rejection, local TCP connection, authentication and API behavior. JavaScript syntax check passed. Docker build, graphical browser validation and real network-device compatibility are not yet verified.
+
+Not implemented: discovery scans, SSH/SNMP/API drivers, ongoing scheduled monitoring, device configuration, cloud connector, multi-user or tenant management, HC Cloud. No user adoption or production readiness is claimed.

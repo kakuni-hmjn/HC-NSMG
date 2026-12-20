@@ -1,8 +1,10 @@
 # Roadmap
 
-All milestones are planned; no release dates or completed implementation are claimed.
+Phase 1 foundation is in progress; no stable release dates are promised.
 
-- [ ] Phase 0: publish design, decide license and governance, define threat model and acceptance criteria.
+- [x] Publish design and adopt AGPL-3.0-only (Phase 0).
+- [ ] Complete Phase 0 governance, threat model and acceptance criteria.
+- [x] Phase 1 foundation: authenticated inventory UI/API, SQLite, scoped on-demand TCP probes, audit history, Docker configuration and local automated tests.
 - [ ] Phase 1: self-hosted alpha, inventory, authorized discovery, read-only SSH/SNMP/API drivers, basic web UI, reproducible deployment and tests.
 - [ ] Phase 2: topology, VLAN/IPAM, telemetry, configuration backup and controlled changes, server and virtualization management.
 - [ ] Phase 3: HC Cloud beta, outbound connector, multi-site and tenant isolation, authentication, update and recovery tests.
